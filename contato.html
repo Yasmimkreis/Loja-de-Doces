@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+    <html lang="pt-BR">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <title>Contato</title>
+    </head>
+    <style>
+        /* RESET GERAL - INÍCIO */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-size: 20px;
+            font-family: Arial, Verdana, Helvetica, sans-serif;
+        }
+
+        /* RESET GERAL - FIM */
+
+        /* CORPO - INÍCIO */
+        body {
+            background-color: #e89ead;
+            color: #5e1425;
+            line-height: 1.6;
+        }
+
+        /* CORPO - FIM */
+
+        /* CABEÇALHO - INÍCIO */
+        header {
+            background-color: #e89ead;
+            text-align: center;
+            padding: 10px 0;
+            font-size: 40px;
+        }
+
+        .cabecalho {
+            background-color: #e0748a;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .banner {
+            width: 100%;
+            height: 300px;
+            background-image: url("Loja da Marie.png");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /* CABEÇALHO - FIM */
+
+        /* MENU PRINCIPAL - INÍCIO */
+        .menu ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 0;
+        }
+
+        .menu ul li {
+            background-color: #5e1425;
+            color: #ffffff;
+            width: 200px;
+            height: 40px;
+            line-height: 40px;
+            text-align: center;
+            border: 1px solid #5e1425;
+            transition: background-color 0.3s;
+        }
+
+        .menu ul li:hover {
+            background-color: #f88949;
+            cursor: pointer;
+        }
+
+        /* MENU PRINCIPAL - FIM */
+
+        /* NAVEGAÇÃO - INÍCIO */
+        nav ul {
+            list-style: none;
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        nav ul li {
+            display: inline-block;
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #b81138;
+            font-size: 18px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #5e1425;
+        }
+
+        /* NAVEGAÇÃO - FIM */
+
+        /* BOTÃO MENU RESPONSIVO - INÍCIO */
+        #menu-toggle {
+            background-color: #5e1425;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        #menu-list {
+            display: none;
+            list-style: none;
+            margin-top: 10px;
+            padding: 0;
+        }
+
+        #menu-list li {
+            margin: 10px 0;
+        }
+
+        #menu-list li a {
+            text-decoration: none;
+            color: #b81138;
+            font-size: 18px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        #menu-list li a:hover {
+            color: #5e1425;
+        }
+
+        /* BOTÃO MENU RESPONSIVO - FIM */
+
+        /* CONTEÚDO PRINCIPAL - INÍCIO */
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #5e1425;
+        }
+
+        /* CONTEÚDO PRINCIPAL - FIM */
+
+        /* FORMULÁRIO - INÍCIO */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        form label {
+            font-weight: bold;
+        }
+
+        form input[type="text"],
+        form input[type="email"],
+        form textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        form input[type="submit"],
+        form button {
+            background-color: #5e1425;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        form input[type="submit"]:hover,
+        form button:hover {
+            background-color: #db6762;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: hsl(346, 65%, 22%);
+            outline: none;
+        }
+
+        /* FORMULÁRIO - FIM */
+
+        /* ARTIGOS E SEÇÕES - INÍCIO */
+        section {
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .materia {
+            background-color: #ffdde5;
+            width: 540px;
+            padding: 15px;
+            margin-right: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: justify;
+        }
+
+        .titulo {
+            text-align: center;
+        }
+
+        .bolo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid #ffdde5;
+            border-radius: 8px;
+        }
+
+        /* ARTIGOS E SEÇÕES - FIM */
+
+        /* RODAPÉ - INÍCIO */
+        .footer-frase {
+            font-style: italic;
+            font-size: 16px;
+            color: #ffe4e1;
+        }
+
+        footer {
+            background-color: #e0748a;
+            color: #ffffff;
+            text-align: center;
+            padding: 100px 20px;
+            font-size: 18px;
+            text-transform: uppercase;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #ffffff;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        .social-media a {
+            margin: 0 10px;
+            font-size: 24px;
+            color: #fff;
+            transition: color 0.3s;
+        }
+
+        .social-media a:hover {
+            color: #5e1425;
+        }
+
+        /* RODAPÉ - FIM */
+
+        /* RESPONSIVO - INÍCIO */
+        @media (max-width: 768px) {
+            .menu ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .menu ul li {
+                width: 100%;
+            }
+
+            nav ul li {
+                display: block;
+                margin: 10px 0;
+            }
+
+            header {
+                font-size: 28px;
+            }
+
+            .materia {
+                max-width: 100%;
+                margin: 10px;
+            }
+
+            .container {
+                margin: 20px;
+                padding: 15px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+
+            footer {
+                padding: 50px 20px;
+                font-size: 16px;
+                background: linear-gradient(to right, #e0748a, #db6762);
+                color: white;
+                text-transform: uppercase;
+            }
+        }
+
+        /* RESPONSIVO - FIM */
+    </style>
+
+    <body>
+        <header>
+            <div class="cabecalho">
+                <div class="banner"></div>
+                <nav>
+                    <ul>
+                        <li><a href="inicio.html">Inicio</a></li>
+                        <li><a href="sobre.html">Sobre</a></li>
+                        <li><a href="menu.html">Menu</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+        <div class="container">
+
+            <h1>Contato</h1>
+            <p>Preencha o formulário abaixo para nós dar seu feedback dos nossos produtos.</p>
+
+            <form method="post" action="contato.php">
+                <label for="nome">Nome:</label>
+                <input type="text" id="nome" name="nome" placeholder="Digite seu nome" required>
+
+                <label for="endereco">Endereço:</label>
+                <input type="text" id="endereco" name="endereco" placeholder="Digite seu endereço" required>
+
+                <label for="mensagem">Mensagem:</label>
+                <textarea id="mensagem" name="mensagem" rows="5" placeholder="Escreva sua mensagem aqui"
+                    required></textarea>
+                <button type="submit">Enviar Mensagem</button>
+            </form>
+        </div>
+        <footer> <!-- Rodapé -->
+            <div class="footer-content">
+                <p>&copy; 2024 Loja de Bolos da Marie. Todos os direitos reservados.</p>
+                <div class="social-media">
+                    <a href="https://facebook.com" target="_blank">Facebook</a>
+                    <a href="https://instagram.com" target="_blank">Instagram</a>
+                    <a href="https://twitter.com" target="_blank">Twitter</a>
+                    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+                    <p class="footer-frase">Feito com carinho por Marie 🍓</p>
+                </div>
+            </div>
+        </footer>
+    </body>
+</html>

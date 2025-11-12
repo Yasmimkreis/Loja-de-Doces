@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Sobre a Loja de Bolos</title>
+        <style>
+            /* RESET GERAL - INÍCIO */
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: Arial, Verdana, Helvetica, sans-serif;
+            }
+            /* RESET GERAL - FIM */
+
+            /* CORPO - INÍCIO */
+            body {
+                background-color: #e89ead;
+                color: #5e1425;
+                line-height: 1.6;
+            }
+            /* CORPO - FIM */
+
+            /* CABEÇALHO - INÍCIO */
+            header {
+                background-color: #e89ead;
+                text-align: center;
+                padding: 10px 0;
+                font-size: 40px;
+            }
+
+            .cabecalho {
+                background-color: #e0748a;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+            }
+
+            .banner {
+                width: 100%;
+                height: 300px;
+                background-image: url("Loja da Marie.png");
+                background-size: cover;
+                background-position: center;
+            }
+            /*CABEÇALHO - FIM */
+
+            /* MENU DE NAVEGAÇÃO - INÍCIO */
+            nav ul {
+                list-style: none;
+                display: flex;
+                justify-content: center;
+                gap: 15px;
+                padding: 10px 0;
+            }
+
+            nav ul li a {
+                text-decoration: none;
+                color: #b81138;
+                font-size: 18px;
+                text-transform: uppercase;
+                transition: color 0.3s;
+            }
+
+            nav ul li a:hover {
+                color: #5e1425;
+            }
+            /*MENU DE NAVEGAÇÃO - FIM */
+
+            /* SEÇÃO PRINCIPAL - INÍCIO */
+            section {
+                background-color: #e0748a;
+                padding: 20px;
+                margin: 20px auto;
+                max-width: 1200px;
+                text-align: center;
+            }
+
+            .materia {
+                background-color: #ffdde5;
+                max-width: 540px;
+                margin: 0 auto 20px auto;
+                padding: 15px;
+                border-radius: 8px;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                text-align: justify;
+            }
+
+            .titulo {
+                text-align: center;
+            }
+            /* SEÇÃO PRINCIPAL - FIM */
+
+            /* RODAPÉ - INÍCIO */
+            footer {
+                background: linear-gradient(to right, #e0748a, #db6762);
+                color: white;
+                text-align: center;
+                padding: 60px 20px;
+                font-size: 18px;
+                text-transform: uppercase;
+            }
+
+            .social-media {
+                margin-top: 20px;
+            }
+
+            .social-media a {
+                margin: 0 10px;
+                font-size: 24px;
+                color: white;
+                transition: color 0.3s;
+            }
+
+            .social-media a:hover {
+                color: #5e1425;
+            }
+
+            .footer-frase {
+                font-style: italic;
+                font-size: 16px;
+                color: #ffe4e1;
+                margin-top: 10px;
+            }
+            /* RODAPÉ - FIM */
+
+            /* RESPONSIVO - INÍCIO */
+            @media (max-width: 768px) {
+                nav ul {
+                    flex-direction: column;
+                    align-items: center;
+                }
+
+                section,
+                .materia {
+                    margin: 10px;
+                    max-width: 100%;
+                }
+
+                footer {
+                    padding: 40px 20px;
+                    font-size: 16px;
+                }
+            }
+            /* RESPONSIVO - FIM */
+
+        </style>
+    </head>
+    <body>
+        <header>
+            <div class="cabecalho">
+                <div class="banner"></div>
+                <nav>
+                    <ul>
+                        <li><a href="inicio.html">Inicio</a></li>
+                        <li><a href="sobre.html">Sobre</a></li>
+                        <li><a href="menu.html">Menu</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <section>
+            <h1>Bem-vindo à nossa loja de bolos da Marie!!</h1>
+            <p>Onde os nossos bolos são cuidados com muito amor e carinho</p>
+        </section>
+
+        <aside class="materia">
+            <div class="titulo">
+            <h1>Nossa História</h1>
+            </div>
+            <p>Meu nome é Marie e eu sou dona da loja de bolos da Marie. À medida que a procura crescia, percebemos que nossa missão vai muito além de simplesmente produzir doces.</p>
+            <p>Queríamos criar momentos inesquecíveis para nossos clientes, comemorando aniversários, casamentos e até aqueles pequenos momentos do dia a dia que merecem ser celebrados. Com o passar dos anos, investimos em qualidade, criatividade e inovação, sem nunca abandonar a tradição que nos trouxe até aqui.</p>
+            <p>A Bolos da Marie oferece uma variedade de produtos, desde bolos simples no pote até opções personalizadas. O que nos move é o carinho por cada detalhe. Seja bem-vindo!</p>
+        </aside>
+
+        <footer> <!-- Rodapé -->
+            <div class="footer-content">
+                <p>&copy; 2024 Loja de Bolos da Marie. Todos os direitos reservados.</p>
+                <div class="social-media">      
+                    <a href="https://facebook.com" target="_blank">Facebook</a>
+                    <a href="https://instagram.com" target="_blank">Instagram</a>
+                    <a href="https://twitter.com" target="_blank">Twitter</a>
+                    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+                    <p class="footer-frase">Feito com carinho por Marie 🍓</p>
+                </div>
+            </div>
+        </footer>
+  </a>
+</div>
+    </body>
+</html>

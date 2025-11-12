@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+    <html lang="pt-BR">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <title>Menu da nossa loja</title>
+    </head>
+    <style>
+        /* RESET GERAL */
+        * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Verdana, Helvetica, sans-serif;
+        }
+        /* RESET GERAL - FIM */
+
+        /* CORPO */
+        body {
+        background-color: #e89ead;
+        color: #5e1425;
+        line-height: 1.6;
+        }
+        /* CORPO - FIM */
+
+        /* CABEÇALHO */
+        header {
+        text-align: center;
+        font-size: 40px;
+        background-color: #e89ead;
+        padding: 10px 0;
+        }
+
+        .cabecalho {
+        background-color: #e0748a;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px 0;
+        }
+
+        .banner {
+        width: 100%;
+        height: 300px;
+        background-image: url("Loja da Marie.png");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        }
+        /* CABEÇALHO - FIM */
+
+        /* MENU DE NAVEGAÇÃO */
+        nav ul {
+        list-style: none;
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        padding: 10px 0;
+        flex-wrap: wrap;
+        }
+
+        nav ul li a {
+        text-decoration: none;
+        color: #b81138;
+        font-size: 18px;
+        text-transform: uppercase;
+        transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+        color: #5e1425;
+        }
+        /* MENU DE NAVEGAÇÃO - FIM */
+
+        /* MENU PRINCIPAL */
+        .menu ul {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 0;
+        }
+
+        .menu ul li {
+        background-color: #5e1425;
+        color: #ffffff;
+        width: 200px;
+        height: 40px;
+        line-height: 40px;
+        text-align: center;
+        border: 1px solid #5e1425;
+        transition: background-color 0.3s;
+        }
+
+        .menu ul li:hover {
+        background-color: #f88949;
+        cursor: pointer;
+        }
+        /* MENU PRINCIPAL - FIM */
+
+        /* SEÇÃO PRINCIPAL */
+        section {
+        background-color: #e0748a;
+        padding: 20px;
+        margin: 20px auto;
+        max-width: 1200px;
+        text-align: center;
+        }
+        /* SEÇÃO PRINCIPAL - FIM */
+
+        /* TÍTULO CENTRALIZADO */
+        .titulo {
+        text-align: center;
+        }
+        /* TÍTULO CENTRALIZADO - FIM */
+
+        /* BLOCO DE CONTEÚDO */
+        .materia {
+        background-color: #ffdde5;
+        max-width: 540px;
+        margin: 0 auto 20px;
+        padding: 15px;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        text-align: justify;
+        }
+        /* BLOCO DE CONTEÚDO - FIM */
+
+        /* FORMULÁRIO */
+        form {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        }
+
+        form label {
+        font-weight: bold;
+        }
+
+        form input[type="text"],
+        form input[type="email"],
+        form textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        }
+
+        form input[type="submit"],
+        form button {
+        background-color: #5e1425;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+        }
+
+        form input[type="submit"]:hover,
+        form button:hover {
+        background-color: #db6762;
+        }
+
+        input:focus,
+        textarea:focus {
+        border-color: hsl(346, 65%, 22%);
+        outline: none;
+        }
+        /* FORMULÁRIO - FIM */
+
+        /* BOTÕES DE FILTRO */
+        .filter-buttons {
+        text-align: center;
+        margin: 20px 0;
+        }
+
+        .filter-buttons button {
+        background-color: #db6762;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        margin: 5px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: background-color 0.3s;
+        }
+
+        .filter-buttons button:hover {
+        background-color: #5e1425;
+        }
+        /* BOTÕES DE FILTRO - FIM */
+
+        /* ITENS DO MENU */
+        .menu {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        padding: 20px;
+        }
+
+        .menu-item {
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        padding: 20px;
+        width: 300px;
+        text-align: center;
+        font-size: 1.1em;
+        }
+
+        .menu-item img {
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+        border-radius: 8px;
+        }
+
+        .description {
+        font-size: 16px;
+        margin: 10px 0;
+        }
+
+        .price {
+        font-weight: bold;
+        color: #b81138;
+        }
+        /* ITENS DO MENU - FIM */
+
+        /* RODAPÉ */
+        footer {
+        background: linear-gradient(to right, #e0748a, #db6762);
+        color: white;
+        text-align: center;
+        padding: 60px 20px;
+        font-size: 18px;
+        text-transform: uppercase;
+        }
+
+        .social-media {
+        margin-top: 20px;
+        }
+
+        .social-media a {
+        margin: 0 10px;
+        font-size: 24px;
+        color: white;
+        transition: color 0.3s;
+        }
+
+        .social-media a:hover {
+        color: #5e1425;
+        }
+
+        .footer-frase {
+        font-style: italic;
+        font-size: 16px;
+        color: #ffe4e1;
+        margin-top: 10px;
+        }
+        /* RODAPÉ - FIM */
+
+        /* RESPONSIVO */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            section,
+            .materia {
+                margin: 10px;
+                max-width: 100%;
+            }
+
+            footer {
+                padding: 40px 20px;
+                font-size: 16px;
+            }
+        }
+        /* RESPONSIVO - FIM */
+    </style>
+
+    <!DOCTYPE html>
+    <html lang="pt-BR">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <title>Menu da nossa loja</title>
+    </head>
+    <style>
+        /* RESET GERAL */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Verdana, Helvetica, sans-serif;
+        }
+
+        /* RESET GERAL - FIM */
+
+        /*CORPO - INÍCIO */
+        body {
+            background-color: #e89ead;
+            color: #5e1425;
+            line-height: 1.6;
+        }
+
+        /* CORPO - FIM */
+
+        /*CABEÇALHO - INÍCIO */
+        header {
+            text-align: center;
+            font-size: 40px;
+            background-color: #e89ead;
+            padding: 10px 0;
+        }
+
+        .cabecalho {
+            background-color: #e0748a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .banner {
+            width: 100%;
+            height: 300px;
+            background-image: url("Loja da Marie.png");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /*CABEÇALHO - FIM */
+
+        /* CONTROLES DE QUANTIDADE - INÍCIO */
+        .quantity-controls {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+        margin-top: 10px;
+        }
+
+        .quantity-controls button {
+        background-color: #db6762;
+        color: white;
+        border: none;
+        width: 40px;
+        height: 40px;
+        font-size: 22px;
+        font-weight: bold;
+        border-radius: 50%;
+        cursor: pointer;
+        transition: background-color 0.3s, transform 0.2s;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .quantity-controls button:hover {
+        background-color: #5e1425;
+        transform: scale(1.1);
+        }
+
+        .quantity-controls button:active {
+        transform: scale(0.95);
+        }
+
+        .quantity-controls .quantity {
+        font-size: 18px;
+        font-weight: bold;
+        min-width: 100px;
+        text-align: center;
+        padding: 6px 12px;
+        background-color: #fff8fb;
+        border: 2px dashed #db6762;
+        border-radius: 8px;
+        }
+        /* CONTROLES DE QUANTIDADE - FIM */
+
+
+        /*MENU PRINCIPAL - INÍCIO */
+        .menu ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 0;
+        }
+
+        .menu ul li {
+            background-color: #5e1425;
+            color: #ffffff;
+            width: 200px;
+            height: 40px;
+            line-height: 40px;
+            text-align: center;
+            border: 1px solid #5e1425;
+            transition: background-color 0.3s;
+        }
+
+        .menu ul li:hover {
+            background-color: #f88949;
+            cursor: pointer;
+        }
+
+        /* MENU PRINCIPAL - FIM */
+
+        /* MENU DE NAVEGAÇÃO - INÍCIO */
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            padding: 10px 0;
+            flex-wrap: wrap;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #b81138;
+            font-size: 18px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #5e1425;
+        }
+
+        /* MENU DE NAVEGAÇÃO - FIM */
+
+        /* SEÇÃO PRINCIPAL - INÍCIO */
+        section {
+            background-color: #e0748a;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 1200px;
+            text-align: center;
+        }
+
+        /* SEÇÃO PRINCIPAL - FIM */
+
+        /* BLOCO DE CONTEÚDO .materia - INÍCIO */
+        .materia {
+            background-color: #ffdde5;
+            max-width: 540px;
+            margin: 0 auto 20px;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: justify;
+        }
+
+        /* BLOCO DE CONTEÚDO .materia - FIM */
+
+        /* TÍTULO CENTRALIZADO - INÍCIO */
+        .titulo {
+            text-align: center;
+        }
+
+        /* TÍTULO CENTRALIZADO - FIM */
+
+        /* TÍTULO E SUBTÍTULO */
+        .menu-header {
+        text-align: center;
+        margin: 40px 0 20px;
+        }
+
+        .menu-header h1 {
+        font-size: 36px;
+        color: #d6336c;
+        margin-bottom: 10px;
+        font-weight: bold;
+        letter-spacing: 1px;
+        }
+
+        .menu-header p {
+        font-size: 18px;
+        color: #5e1425;
+        margin-bottom: 20px;
+        }
+
+        /* BOTÕES DE FILTRO */
+        .filter-buttons {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 30px;
+        }
+
+        .filter-buttons button {
+        background: linear-gradient(to right, #db6762, #e88c85);
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 30px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        transition: all 0.3s ease;
+        }
+
+        .filter-buttons button:hover {
+        background: linear-gradient(to right, #5e1425, #8c2a2a);
+        transform: scale(1.05);
+        }
+
+        .filter-buttons button:active {
+        transform: scale(0.95);
+        }
+
+
+        /* FORMULÁRIO - INÍCIO */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        form label {
+            font-weight: bold;
+        }
+
+        form input[type="text"],
+        form input[type="email"],
+        form textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        form input[type="submit"],
+        form button {
+            background-color: #5e1425;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        form input[type="submit"]:hover,
+        form button:hover {
+            background-color: #db6762;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: hsl(346, 65%, 22%);
+            outline: none;
+        }
+
+        /* FORMULÁRIO - FIM */
+
+        /* BOTÕES DE FILTRO - INÍCIO */
+        .filter-buttons {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .filter-buttons button {
+            background-color: #db6762;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .filter-buttons button:hover {
+            background-color: #5e1425;
+        }
+
+        /* BOTÕES DE FILTRO - FIM */
+
+        /* ESCOLHA DE BOLO - TÍTULO */
+        .escolhabolo {
+        text-align: center;
+        font-size: 24px;
+        font-weight: bold;
+        color: #5e1425;
+        margin-bottom: 20px;
+        }
+
+        /* CHECKBOXES DE FILTRO */
+        .filter-checkboxes {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 20px;
+        margin-bottom: 30px;
+        }
+
+        .filter-checkboxes label {
+        background-color: #db6762;
+        color: white;
+        padding: 12px 20px;
+        border-radius: 30px;
+        font-weight: bold;
+        font-size: 16px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        }
+
+        .filter-checkboxes label:hover {
+        background-color: #5e1425;
+        transform: scale(1.05);
+        }
+
+        .filter-checkboxes input[type="checkbox"] {
+        accent-color: #fff;
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+        }
+
+
+        /* ITENS DO MENU - INÍCIO */
+        .menu {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .menu-item {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 15px;
+            width: 280px;
+            text-align: center;
+
+            width: 300px;
+            padding: 20px;
+            font-size: 1.1em;
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            width: 100%;
+            height: auto;
+        }
+
+        .description {
+            font-size: 16px;
+            margin: 10px 0;
+        }
+
+        .price {
+            font-weight: bold;
+            color: #b81138;
+        }
+
+        /* ITENS DO MENU - FIM */
+
+        /* RODAPÉ - INÍCIO */
+        footer {
+            background: linear-gradient(to right, #e0748a, #db6762);
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            font-size: 18px;
+            text-transform: uppercase;
+        }
+
+        .social-media {
+            margin-top: 20px;
+        }
+
+        .social-media a {
+            margin: 0 10px;
+            font-size: 24px;
+            color: white;
+            transition: color 0.3s;
+        }
+
+        .social-media a:hover {
+            color: #5e1425;
+        }
+
+        .footer-frase {
+            font-style: italic;
+            font-size: 16px;
+            color: #ffe4e1;
+            margin-top: 10px;
+        }
+
+        /* RODAPÉ - FIM */
+
+        /* RESPONSIVO - INÍCIO */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            section,
+            .materia {
+                margin: 10px;
+                max-width: 100%;
+            }
+
+            footer {
+                padding: 40px 20px;
+                font-size: 16px;
+            }
+        }
+
+        /* RESPONSIVO - FIM */
+    </style>
+
+    <body>
+        <header>
+            <div class="cabecalho">
+                <div class="banner"></div>
+                <nav>
+                    <ul>
+                        <li><a href="inicio.html">Inicio</a></li>
+                        <li><a href="sobre.html">Sobre</a></li>
+                        <li><a href="menu.html">Menu</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+
+                    </ul>
+                </nav>
+            </div>
+        </header>
+        <section>
+            <div class="menu-header">
+                <h1>🍰 Menu de Bolo no Pote</h1>
+            </div>
+            <div class="escolhabolo">Selecione os sabores que deseja visualizar:</div>
+            <div class="filter-checkboxes">
+                <label><input type="checkbox" value="chocolate" onchange="filtrarMenu()"> 🍫 Chocolate</label>
+                <label><input type="checkbox" value="frutas" onchange="filtrarMenu()"> 🍓 Frutas</label>
+                <label><input type="checkbox" value="citricos" onchange="filtrarMenu()"> 🍋 Cítricos</label>
+            </div>
+
+
+            <section class="menu" id="menu">
+                <!-- Bolo de Chocolate -->
+                <div class="menu-item" data-categoria="chocolate" data-nome="Bolo de Chocolate" data-preco="R$ 15,00">
+                    <img src="bolochocolate.jpg" alt="Bolo de Chocolate" />
+                    <h3>Bolo de Chocolate</h3>
+                    <p class="description">Delicioso bolo com recheio cremoso e cobertura de brigadeiro.</p>
+                    <p class="price">R$ 15,00</p>
+                    <div class="quantity-controls">
+                        <button onclick="alterarQuantidade(this, -1)">−</button>
+                        <p class="quantity">Quantidade: 0</p>
+                        <button onclick="alterarQuantidade(this, 1)">+</button>
+                    </div>
+                </div>
+
+                <!-- Bolo de Frutas Vermelhas -->
+                <div class="menu-item" data-categoria="frutas" data-nome="Bolo de Frutas Vermelhas" data-preco="R$ 18,00">
+                    <img src="bolovermelho.jpg" alt="Bolo de Frutas Vermelhas" />
+                    <h3>Bolo de Frutas Vermelhas</h3>
+                    <p class="description">Bolo macio de baunilha com frutas vermelhas e chantilly.</p>
+                    <p class="price">R$ 18,00</p>
+                    <div class="quantity-controls">
+                        <button onclick="alterarQuantidade(this, -1)">−</button>
+                        <p class="quantity">Quantidade: 0</p>
+                        <button onclick="alterarQuantidade(this, 1)">+</button>
+                    </div>
+                </div>
+
+                <!-- Bolo de Limão -->
+                <div class="menu-item" data-categoria="citricos" data-nome="Bolo de Limão" data-preco="R$ 16,00">
+                    <img src="bololimao.jpg" alt="Bolo de Limão" />
+                    <h3>Bolo de Limão</h3>
+                    <p class="description">Bolo de limão com cobertura de merengue e raspas de limão.</p>
+                    <p class="price">R$ 16,00</p>
+                    <div class="quantity-controls">
+                        <button onclick="alterarQuantidade(this, -1)">−</button>
+                        <p class="quantity">Quantidade: 0</p>
+                        <button onclick="alterarQuantidade(this, 1)">+</button>
+                    </div>
+                </div>
+
+                <!-- Bolo de Coco -->
+                <div class="menu-item" data-categoria="frutas" data-nome="Bolo de Coco" data-preco="R$ 17,00">
+                    <img src="bolococo.jpg" alt="Bolo de Coco" />
+                    <h3>Bolo de Coco</h3>
+                    <p class="description">Bolo de coco fofinho com creme de leite condensado e flocos de coco.</p>
+                    <p class="price">R$ 17,00</p>
+                    <div class="quantity-controls">
+                        <button onclick="alterarQuantidade(this, -1)">−</button>
+                        <p class="quantity">Quantidade: 0</p>
+                        <button onclick="alterarQuantidade(this, 1)">+</button>
+                    </div>
+                </div>
+
+                <!-- Bolo de Maracujá -->
+                <div class="menu-item" data-categoria="citricos" data-nome="Bolo de Maracujá" data-preco="R$ 20,00">
+                    <img src="bolomaracuja.jpg" alt="Bolo de Maracujá" />
+                    <h3>Bolo de Maracujá</h3>
+                    <p class="description">Bolo de maracujá com recheio de creme de leite e sementes de maracujá.</p>
+                    <p class="price">R$ 20,00</p>
+                    <div class="quantity-controls">
+                        <button onclick="alterarQuantidade(this, -1)">−</button>
+                        <p class="quantity">Quantidade: 0</p>
+                        <button onclick="alterarQuantidade(this, 1)">+</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Botão Finalizar Pedido -->
+            <div style="text-align:center; margin: 30px;">
+                <form id="formFinalizar" action="pagamento.php" method="post" onsubmit="return prepararCarrinho()">
+                    <input type="hidden" name="pedido" id="pedidoFinal">
+                    <button type="submit">Finalizar Pedido</button>
+                </form>
+            </div>
+        </section>
+
+        <footer>
+            <div class="footer-content">
+                <p>&copy; 2024 Loja de Bolos da Marie. Todos os direitos reservados.</p>
+                <div class="social-media">
+                    <a href="https://facebook.com" target="_blank">Facebook</a>
+                    <a href="https://instagram.com" target="_blank">Instagram</a>
+                    <a href="https://twitter.com" target="_blank">Twitter</a>
+                    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+                    <p class="footer-frase">Feito com carinho por Marie 🍓</p>
+                </div>
+            </div>
+        </footer>
+
+        <script>
+            function filtrarMenu() {
+                const checkboxes = document.querySelectorAll('.filter-checkboxes input[type="checkbox"]');
+                const categoriasSelecionadas = Array.from(checkboxes)
+                    .filter(checkbox => checkbox.checked)
+                    .map(checkbox => checkbox.value);
+
+                const itens = document.querySelectorAll('.menu-item');
+                itens.forEach(item => {
+                    const categoria = item.getAttribute('data-categoria');
+                    if (categoriasSelecionadas.length === 0 || categoriasSelecionadas.includes(categoria)) {
+                        item.style.display = 'inline-block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            }
+
+            function alterarQuantidade(botao, delta) {
+                const quantidadeEl = botao.parentElement.querySelector('.quantity');
+                let atual = parseInt(quantidadeEl.textContent.replace(/\D/g, ''));
+                atual = Math.max(0, atual + delta);
+                quantidadeEl.textContent = `Quantidade: ${atual}`;
+            }
+
+            function prepararCarrinho() {
+                const itens = document.querySelectorAll('.menu-item');
+                const carrinho = [];
+
+                itens.forEach(item => {
+                    const nome = item.getAttribute('data-nome');
+                    const preco = item.getAttribute('data-preco');
+                    const quantidade = parseInt(item.querySelector('.quantity').textContent.replace(/\D/g, ''));
+
+                    if (quantidade > 0) {
+                        carrinho.push(`${quantidade} x ${nome} (${preco})`);
+                    }
+                });
+
+                if (carrinho.length === 0) {
+                    alert("Selecione ao menos um bolo para continuar.");
+                    return false;
+                }
+
+                document.getElementById('pedidoFinal').value = carrinho.join(" | ");
+                return true;
+            }
+        </script>
+    </body>
+</html>

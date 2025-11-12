@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Loja de Bolos da Marie</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+        <style>
+            /* RESET */
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: Arial, Verdana, Helvetica, sans-serif;
+            }
+
+            body {
+                background-color: #e89ead;
+                color: #5e1425;
+                line-height: 1.6;
+            }
+
+            /* CABEÇALHO */
+            header {
+                text-align: center;
+                background-color: #e89ead;
+                padding: 10px 0;
+            }
+
+            .cabecalho {
+                background-color: #e0748a;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+            }
+
+            .banner {
+                width: 100%;
+                height: 300px;
+                background-image: url("Loja da Marie.png");
+                background-size: cover;
+                background-position: center;
+                background-repeat: no-repeat;
+            }
+
+            nav ul {
+                list-style: none;
+                display: flex;
+                justify-content: center;
+                gap: 15px;
+                padding: 10px 0;
+                flex-wrap: wrap;
+            }
+
+            nav ul li a {
+                text-decoration: none;
+                color: #b81138;
+                font-size: 18px;
+                text-transform: uppercase;
+                transition: color 0.3s;
+            }
+
+            nav ul li a:hover {
+                color: #5e1425;
+            }
+
+            /* BOAS-VINDAS */
+            .boas-vindas {
+                text-align: center;
+                margin: 40px auto;
+                max-width: 800px;
+                background-color: #e0748a;
+                padding: 30px;
+                border-radius: 12px;
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            }
+
+            .boas-vindas h1 {
+                font-size: 32px;
+                color: #d6336c;
+                margin-bottom: 10px;
+            }
+
+            .boas-vindas p {
+                font-size: 18px;
+                color: #5e1425;
+            }
+
+            /* CARROSSEL */
+            .carrossel {
+                position: relative;
+                overflow: hidden;
+                max-width: 800px;
+                margin: 40px auto;
+                border-radius: 12px;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            }
+
+            .slides {
+                display: flex;
+                transition: transform 0.5s ease-in-out;
+            }
+
+            .slides img {
+                width: 100%;
+                height: auto;
+                object-fit: cover;
+            }
+
+            .prev,
+            .next {
+                position: absolute;
+                top: 50%;
+                transform: translateY(-50%);
+                background-color: #db6762;
+                color: white;
+                border: none;
+                font-size: 24px;
+                padding: 10px 16px;
+                cursor: pointer;
+                border-radius: 50%;
+                z-index: 10;
+                transition: background-color 0.3s;
+            }
+
+            .prev:hover,
+            .next:hover {
+                background-color: #5e1425;
+            }
+
+            .prev {
+                left: 10px;
+            }
+
+            .next {
+                right: 10px;
+            }
+
+            /* RODAPÉ */
+            footer {
+                background: linear-gradient(to right, #e0748a, #db6762);
+                color: white;
+                text-align: center;
+                padding: 60px 20px;
+                font-size: 18px;
+                text-transform: uppercase;
+            }
+
+            .social-media {
+                margin-top: 20px;
+            }
+
+            .social-media a {
+                margin: 0 10px;
+                font-size: 24px;
+                color: white;
+                transition: color 0.3s;
+            }
+
+            .social-media a:hover {
+                color: #5e1425;
+            }
+
+            .footer-frase {
+                font-style: italic;
+                font-size: 16px;
+                color: #ffe4e1;
+                margin-top: 10px;
+            }
+
+            /* RESPONSIVO */
+            @media (max-width: 768px) {
+                nav ul {
+                    flex-direction: column;
+                    align-items: center;
+                }
+
+                .boas-vindas {
+                    margin: 20px;
+                    padding: 20px;
+                }
+
+                footer {
+                    padding: 40px 20px;
+                    font-size: 16px;
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+        <header>
+            <div class="cabecalho">
+                <div class="banner"></div>
+                <nav>
+                    <ul>
+                        <li><a href="inicio.html">Inicio</a></li>
+                        <li><a href="sobre.html">Sobre</a></li>
+                        <li><a href="menu.html">Menu</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <section class="boas-vindas">
+            <h1>Bem-vindo à nossa loja de bolos da Marie!!</h1>
+            <p>Onde os nossos bolos são cuidados com muito amor e carinho</p>
+        </section>
+
+        <div class="carrossel">
+            <div class="slides">
+                <img src="bolo01.png" alt="Bolo 1" />
+                <img src="bolo02.png" alt="Bolo 2" />
+                <img src="bolo03.png" alt="Bolo 3" />
+            </div>
+            <button class="prev" onclick="mudarSlide(-1)">❮</button>
+            <button class="next" onclick="mudarSlide(1)">❯</button>
+        </div>
+
+        <footer>
+            <div class="footer-content">
+                <p>&copy; 2024 Loja de Bolos da Marie. Todos os direitos reservados.</p>
+                <div class="social-media">
+                    <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+                    <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+                    <p class="footer-frase">Feito com carinho por Marie 🍓</p>
+                </div>
+            </div>
+        </footer>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                let slideIndex = 0;
+                const slides = document.querySelector(".slides");
+                const images = slides.querySelectorAll("img");
+                const totalSlides = images.length;
+
+                slides.style.width = `${totalSlides * 100}%`;
+                images.forEach(img => {
+                    img.style.width = `${100 / totalSlides}%`;
+                });
+
+                window.mudarSlide = function (direcao) {
+                    slideIndex = (slideIndex + direcao + totalSlides) % totalSlides;
+                    slides.style.transform = `translateX(-${slideIndex * (100 / totalSlides)}%)`;
+                };
+            });
+        </script>
+    </body>
+</html>
